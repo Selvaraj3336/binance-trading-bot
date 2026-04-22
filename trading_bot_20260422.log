@@ -1,0 +1,239 @@
+2026-04-22 10:53:10 | INFO     | trading_bot | Trading bot started
+2026-04-22 10:53:10 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 10:53:10 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-22 10:53:10 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-22 10:53:10 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 10:53:10 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-22 10:53:10 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 10:53:10 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-22 10:53:10 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-22 10:53:10 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776835390614, 'signature': '***'}
+2026-04-22 10:53:10 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 10:53:11 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /fapi/v1/order HTTP/1.1" 302 0
+2026-04-22 10:53:11 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "GET / HTTP/1.1" 200 None
+2026-04-22 10:53:11 | ERROR    | trading_bot.client | Unexpected error during request: Expecting value: line 1 column 1 (char 0)
+2026-04-22 10:53:11 | ERROR    | trading_bot | Unexpected error: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "C:\Users\ELCOT\Desktop\trading bot\trading_bot\venv\Lib\site-packages\requests\models.py", line 978, in json
+    return complexjson.loads(self.text, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ELCOT\Desktop\trading bot\trading_bot\bot\cli.py", line 99, in main
+    response = place_market_order(client, symbol, side, quantity)
+  File "C:\Users\ELCOT\Desktop\trading bot\trading_bot\bot\orders.py", line 11, in place_market_order
+    response = client.place_order(
+        symbol=symbol,
+    ...<2 lines>...
+        quantity=quantity,
+    )
+  File "C:\Users\ELCOT\Desktop\trading bot\trading_bot\bot\client.py", line 97, in place_order
+    return self._post("/fapi/v1/order", kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ELCOT\Desktop\trading bot\trading_bot\bot\client.py", line 55, in _post
+    data = response.json()
+  File "C:\Users\ELCOT\Desktop\trading bot\trading_bot\venv\Lib\site-packages\requests\models.py", line 982, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-04-22 10:56:20 | INFO     | trading_bot | Trading bot started
+2026-04-22 10:56:20 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 10:56:20 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-22 10:56:20 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-22 10:56:20 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 10:56:20 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-22 10:56:20 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 10:56:20 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-22 10:56:20 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-22 10:56:20 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776835580047, 'signature': '***'}
+2026-04-22 10:56:20 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 10:56:20 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 88
+2026-04-22 10:56:20 | DEBUG    | trading_bot.client | Response [400]: {'code': -1021, 'msg': "Timestamp for this request was 1000ms ahead of the server's time."}
+2026-04-22 10:56:20 | ERROR    | trading_bot.client | API error: code=-1021 msg=Timestamp for this request was 1000ms ahead of the server's time.
+2026-04-22 10:56:20 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-1021]: Timestamp for this request was 1000ms ahead of the server's time.
+2026-04-22 10:58:31 | INFO     | trading_bot | Trading bot started
+2026-04-22 10:58:31 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 10:58:31 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-22 10:58:31 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-22 10:58:31 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 10:58:31 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-22 10:58:31 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 10:58:31 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-22 10:58:31 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-22 10:58:31 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776835711546, 'signature': '***'}
+2026-04-22 10:58:31 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 10:58:32 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 200 327
+2026-04-22 10:58:32 | DEBUG    | trading_bot.client | Response [200]: {'symbol': 'BTCUSDT', 'orderId': 7951913, 'orderListId': -1, 'clientOrderId': 'WPX2a5uwA5Oki3pAcdCA7u', 'transactTime': 1776835712291, 'price': '0.00000000', 'origQty': '0.00100000', 'executedQty': '0.00100000', 'origQuoteOrderQty': '0.00000000', 'cummulativeQuoteQty': '78.22421000', 'status': 'FILLED', 'timeInForce': 'GTC', 'type': 'MARKET', 'side': 'BUY', 'workingTime': 1776835712291, 'fills': [{'price': '78224.21000000', 'qty': '0.00100000', 'commission': '0.00000000', 'commissionAsset': 'BTC', 'tradeId': 2072674}], 'selfTradePreventionMode': 'EXPIRE_MAKER'}
+2026-04-22 10:58:32 | INFO     | trading_bot.orders | Market order response | orderId=7951913 status=FILLED
+2026-04-22 10:58:32 | INFO     | trading_bot | Order placed successfully.
+2026-04-22 11:00:35 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:00:35 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:00:35 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-22 11:00:35 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-22 11:00:35 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:00:35 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-22 11:00:35 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:00:35 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-22 11:00:35 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-22 11:00:35 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776835835207, 'signature': '***'}
+2026-04-22 11:00:35 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:00:36 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 200 329
+2026-04-22 11:00:36 | DEBUG    | trading_bot.client | Response [200]: {'symbol': 'BTCUSDT', 'orderId': 7952868, 'orderListId': -1, 'clientOrderId': 'KKiDNxy6OSI4quWIRUEcY2', 'transactTime': 1776835835937, 'price': '0.00000000', 'origQty': '0.00100000', 'executedQty': '0.00100000', 'origQuoteOrderQty': '0.00000000', 'cummulativeQuoteQty': '78.32886000', 'status': 'FILLED', 'timeInForce': 'GTC', 'type': 'MARKET', 'side': 'BUY', 'workingTime': 1776835835937, 'fills': [{'price': '78328.86000000', 'qty': '0.00100000', 'commission': '0.00000000', 'commissionAsset': 'BTC', 'tradeId': 2073000}], 'selfTradePreventionMode': 'EXPIRE_MAKER'}
+2026-04-22 11:00:36 | INFO     | trading_bot.orders | Market order response | orderId=7952868 status=FILLED
+2026-04-22 11:00:36 | INFO     | trading_bot | Order placed successfully.
+2026-04-22 11:00:48 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:00:48 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:00:48 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:00:48 | DEBUG    | trading_bot.validators | Order type validated: LIMIT
+2026-04-22 11:00:48 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:00:48 | DEBUG    | trading_bot.validators | Price validated: 99999.0
+2026-04-22 11:00:48 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=99999.0
+2026-04-22 11:00:48 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:00:48 | INFO     | trading_bot.orders | Limit order request | SELL 0.001 BTCUSDT @ 99999.0
+2026-04-22 11:00:48 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 99999.0, 'timeInForce': 'GTC'}
+2026-04-22 11:00:48 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 99999.0, 'timeInForce': 'GTC', 'timestamp': 1776835848474, 'signature': '***'}
+2026-04-22 11:00:48 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:00:49 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 200 279
+2026-04-22 11:00:49 | DEBUG    | trading_bot.client | Response [200]: {'symbol': 'BTCUSDT', 'orderId': 7952993, 'orderListId': -1, 'clientOrderId': 'D9NEUN9foPSlKzChLya8V3', 'transactTime': 1776835849143, 'price': '99999.00000000', 'origQty': '0.00100000', 'executedQty': '0.00000000', 'origQuoteOrderQty': '0.00000000', 'cummulativeQuoteQty': '0.00000000', 'status': 'NEW', 'timeInForce': 'GTC', 'type': 'LIMIT', 'side': 'SELL', 'workingTime': 1776835849143, 'fills': [], 'selfTradePreventionMode': 'EXPIRE_MAKER'}
+2026-04-22 11:00:49 | INFO     | trading_bot.orders | Limit order response | orderId=7952993 status=NEW
+2026-04-22 11:00:49 | INFO     | trading_bot | Order placed successfully.
+2026-04-22 11:01:02 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:01:02 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:01:02 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:01:02 | DEBUG    | trading_bot.validators | Order type validated: STOP
+2026-04-22 11:01:02 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:01:02 | DEBUG    | trading_bot.validators | Price validated: 85000.0
+2026-04-22 11:01:02 | DEBUG    | trading_bot.validators | Price validated: 84900.0
+2026-04-22 11:01:02 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP qty=0.001 price=84900.0 stop_price=85000.0
+2026-04-22 11:01:02 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:01:02 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=85000.0 limitPrice=84900.0
+2026-04-22 11:01:02 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.001, 'price': 84900.0, 'stopPrice': 85000.0, 'timeInForce': 'GTC'}
+2026-04-22 11:01:02 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.001, 'price': 84900.0, 'stopPrice': 85000.0, 'timeInForce': 'GTC', 'timestamp': 1776835862048, 'signature': '***'}
+2026-04-22 11:01:02 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:01:02 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 41
+2026-04-22 11:01:02 | DEBUG    | trading_bot.client | Response [400]: {'code': -1116, 'msg': 'Invalid orderType.'}
+2026-04-22 11:01:02 | ERROR    | trading_bot.client | API error: code=-1116 msg=Invalid orderType.
+2026-04-22 11:01:02 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-1116]: Invalid orderType.
+2026-04-22 11:03:21 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:03:21 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:03:21 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:03:21 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:03:21 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:03:21 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=84900 stop_price=85000
+2026-04-22 11:03:21 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:08:54 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:08:54 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:08:54 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:08:54 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:08:54 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:08:54 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=84900 stop_price=85000
+2026-04-22 11:08:54 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:08:54 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=85000 limitPrice=84900
+2026-04-22 11:08:54 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '84900', 'stopPrice': '85000', 'timeInForce': 'GTC'}
+2026-04-22 11:08:54 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '84900', 'stopPrice': '85000', 'timeInForce': 'GTC', 'timestamp': 1776836334123, 'signature': '***'}
+2026-04-22 11:08:54 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:08:54 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 60
+2026-04-22 11:08:54 | DEBUG    | trading_bot.client | Response [400]: {'code': -2010, 'msg': 'Stop price would trigger immediately.'}
+2026-04-22 11:08:54 | ERROR    | trading_bot.client | API error: code=-2010 msg=Stop price would trigger immediately.
+2026-04-22 11:08:54 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2010]: Stop price would trigger immediately.
+2026-04-22 11:09:42 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:09:42 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:09:42 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:09:42 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:09:42 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:09:42 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=998000 stop_price=999000
+2026-04-22 11:09:42 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:09:42 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=999000 limitPrice=998000
+2026-04-22 11:09:42 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '998000', 'stopPrice': '999000', 'timeInForce': 'GTC'}
+2026-04-22 11:09:42 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '998000', 'stopPrice': '999000', 'timeInForce': 'GTC', 'timestamp': 1776836382024, 'signature': '***'}
+2026-04-22 11:09:42 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:09:42 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 60
+2026-04-22 11:09:42 | DEBUG    | trading_bot.client | Response [400]: {'code': -1013, 'msg': 'Filter failure: PERCENT_PRICE_BY_SIDE'}
+2026-04-22 11:09:42 | ERROR    | trading_bot.client | API error: code=-1013 msg=Filter failure: PERCENT_PRICE_BY_SIDE
+2026-04-22 11:09:42 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-1013]: Filter failure: PERCENT_PRICE_BY_SIDE
+2026-04-22 11:10:27 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:10:27 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:10:27 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:10:27 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:10:27 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:10:27 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=92900 stop_price=93000
+2026-04-22 11:10:27 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:10:27 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=93000 limitPrice=92900
+2026-04-22 11:10:27 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '92900', 'stopPrice': '93000', 'timeInForce': 'GTC'}
+2026-04-22 11:10:27 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '92900', 'stopPrice': '93000', 'timeInForce': 'GTC', 'timestamp': 1776836427571, 'signature': '***'}
+2026-04-22 11:10:27 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:10:28 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 60
+2026-04-22 11:10:28 | DEBUG    | trading_bot.client | Response [400]: {'code': -2010, 'msg': 'Stop price would trigger immediately.'}
+2026-04-22 11:10:28 | ERROR    | trading_bot.client | API error: code=-2010 msg=Stop price would trigger immediately.
+2026-04-22 11:10:28 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2010]: Stop price would trigger immediately.
+2026-04-22 11:11:42 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:11:42 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:11:42 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:11:42 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:11:42 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:11:42 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=79900 stop_price=80000
+2026-04-22 11:11:42 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:11:42 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=80000 limitPrice=79900
+2026-04-22 11:11:42 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '79900', 'stopPrice': '80000', 'timeInForce': 'GTC'}
+2026-04-22 11:11:42 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '79900', 'stopPrice': '80000', 'timeInForce': 'GTC', 'timestamp': 1776836502495, 'signature': '***'}
+2026-04-22 11:11:42 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:11:42 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 60
+2026-04-22 11:11:42 | DEBUG    | trading_bot.client | Response [400]: {'code': -2010, 'msg': 'Stop price would trigger immediately.'}
+2026-04-22 11:11:42 | ERROR    | trading_bot.client | API error: code=-2010 msg=Stop price would trigger immediately.
+2026-04-22 11:11:42 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2010]: Stop price would trigger immediately.
+2026-04-22 11:12:07 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:12:07 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:12:07 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:12:07 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:12:07 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:12:07 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=79900 stop_price=80000
+2026-04-22 11:12:07 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:12:07 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=80000 limitPrice=79900
+2026-04-22 11:12:07 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '79900', 'stopPrice': '80000', 'timeInForce': 'GTC'}
+2026-04-22 11:12:07 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '79900', 'stopPrice': '80000', 'timeInForce': 'GTC', 'timestamp': 1776836527356, 'signature': '***'}
+2026-04-22 11:12:07 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:12:07 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 400 60
+2026-04-22 11:12:07 | DEBUG    | trading_bot.client | Response [400]: {'code': -2010, 'msg': 'Stop price would trigger immediately.'}
+2026-04-22 11:12:07 | ERROR    | trading_bot.client | API error: code=-2010 msg=Stop price would trigger immediately.
+2026-04-22 11:12:07 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2010]: Stop price would trigger immediately.
+2026-04-22 11:12:50 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:12:50 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:12:50 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:12:50 | DEBUG    | trading_bot.validators | Order type validated: STOP_LOSS_LIMIT
+2026-04-22 11:12:50 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:12:50 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=STOP_LOSS_LIMIT qty=0.001 price=74900 stop_price=75000
+2026-04-22 11:12:50 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:12:50 | INFO     | trading_bot.orders | Stop-Limit order request | SELL 0.001 BTCUSDT stopPrice=75000 limitPrice=74900
+2026-04-22 11:12:50 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '74900', 'stopPrice': '75000', 'timeInForce': 'GTC'}
+2026-04-22 11:12:50 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_LOSS_LIMIT', 'quantity': 0.001, 'price': '74900', 'stopPrice': '75000', 'timeInForce': 'GTC', 'timestamp': 1776836570271, 'signature': '***'}
+2026-04-22 11:12:50 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:12:50 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 200 125
+2026-04-22 11:12:50 | DEBUG    | trading_bot.client | Response [200]: {'symbol': 'BTCUSDT', 'orderId': 7958695, 'orderListId': -1, 'clientOrderId': '7LWy7YQbfBWr0vbKVsgJmt', 'transactTime': 1776836570920}
+2026-04-22 11:12:50 | INFO     | trading_bot.orders | Stop-Limit order response | orderId=7958695 status=None
+2026-04-22 11:12:50 | INFO     | trading_bot | Order placed successfully.
+2026-04-22 11:14:46 | INFO     | trading_bot | Trading bot started
+2026-04-22 11:14:46 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-22 11:14:46 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-22 11:14:46 | DEBUG    | trading_bot.validators | Order type validated: LIMIT
+2026-04-22 11:14:46 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-22 11:14:46 | DEBUG    | trading_bot.validators | Price validated: 99999.0
+2026-04-22 11:14:46 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=99999.0
+2026-04-22 11:14:46 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-22 11:14:46 | INFO     | trading_bot.orders | Limit order request | SELL 0.001 BTCUSDT @ 99999.0
+2026-04-22 11:14:46 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 99999.0, 'timeInForce': 'GTC'}
+2026-04-22 11:14:46 | DEBUG    | trading_bot.client | POST https://testnet.binance.vision/api/v3/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 99999.0, 'timeInForce': 'GTC', 'timestamp': 1776836685235, 'signature': '***'}
+2026-04-22 11:14:46 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binance.vision:443
+2026-04-22 11:14:46 | DEBUG    | urllib3.connectionpool | https://testnet.binance.vision:443 "POST /api/v3/order HTTP/1.1" 200 279
+2026-04-22 11:14:46 | DEBUG    | trading_bot.client | Response [200]: {'symbol': 'BTCUSDT', 'orderId': 7959468, 'orderListId': -1, 'clientOrderId': 'sLpaVZI2y4hBA2MWsgaHiN', 'transactTime': 1776836686651, 'price': '99999.00000000', 'origQty': '0.00100000', 'executedQty': '0.00000000', 'origQuoteOrderQty': '0.00000000', 'cummulativeQuoteQty': '0.00000000', 'status': 'NEW', 'timeInForce': 'GTC', 'type': 'LIMIT', 'side': 'SELL', 'workingTime': 1776836686651, 'fills': [], 'selfTradePreventionMode': 'EXPIRE_MAKER'}
+2026-04-22 11:14:46 | INFO     | trading_bot.orders | Limit order response | orderId=7959468 status=NEW
+2026-04-22 11:14:46 | INFO     | trading_bot | Order placed successfully.

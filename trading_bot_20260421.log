@@ -1,0 +1,61 @@
+2026-04-21 13:46:58 | INFO     | trading_bot | Trading bot started
+2026-04-21 13:46:58 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-21 13:46:58 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-21 13:46:58 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-21 13:46:58 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-21 13:46:58 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-21 13:46:58 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-21 13:46:58 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-21 13:46:58 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-21 13:46:58 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776759418131, 'signature': '***'}
+2026-04-21 13:46:58 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-04-21 13:46:59 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 401 69
+2026-04-21 13:46:59 | DEBUG    | trading_bot.client | Response [401]: {'code': -2015, 'msg': 'Invalid API-key, IP, or permissions for action'}
+2026-04-21 13:46:59 | ERROR    | trading_bot.client | API error: code=-2015 msg=Invalid API-key, IP, or permissions for action
+2026-04-21 13:46:59 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2015]: Invalid API-key, IP, or permissions for action
+2026-04-21 13:47:25 | INFO     | trading_bot | Trading bot started
+2026-04-21 13:47:25 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-21 13:47:25 | DEBUG    | trading_bot.validators | Side validated: SELL
+2026-04-21 13:47:25 | DEBUG    | trading_bot.validators | Order type validated: LIMIT
+2026-04-21 13:47:25 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-21 13:47:25 | DEBUG    | trading_bot.validators | Price validated: 99999.0
+2026-04-21 13:47:25 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=99999.0
+2026-04-21 13:47:25 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-21 13:47:25 | INFO     | trading_bot.orders | Limit order request | SELL 0.001 BTCUSDT @ 99999.0
+2026-04-21 13:47:25 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 99999.0, 'timeInForce': 'GTC'}
+2026-04-21 13:47:25 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 99999.0, 'timeInForce': 'GTC', 'timestamp': 1776759445326, 'signature': '***'}
+2026-04-21 13:47:25 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-04-21 13:47:25 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 401 69
+2026-04-21 13:47:25 | DEBUG    | trading_bot.client | Response [401]: {'code': -2015, 'msg': 'Invalid API-key, IP, or permissions for action'}
+2026-04-21 13:47:25 | ERROR    | trading_bot.client | API error: code=-2015 msg=Invalid API-key, IP, or permissions for action
+2026-04-21 13:47:25 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2015]: Invalid API-key, IP, or permissions for action
+2026-04-21 13:49:59 | INFO     | trading_bot | Trading bot started
+2026-04-21 13:49:59 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-21 13:49:59 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-21 13:49:59 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-21 13:49:59 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-21 13:49:59 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-21 13:49:59 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-21 13:49:59 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-21 13:49:59 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-21 13:49:59 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776759599690, 'signature': '***'}
+2026-04-21 13:49:59 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-04-21 13:50:00 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 401 69
+2026-04-21 13:50:00 | DEBUG    | trading_bot.client | Response [401]: {'code': -2015, 'msg': 'Invalid API-key, IP, or permissions for action'}
+2026-04-21 13:50:00 | ERROR    | trading_bot.client | API error: code=-2015 msg=Invalid API-key, IP, or permissions for action
+2026-04-21 13:50:00 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2015]: Invalid API-key, IP, or permissions for action
+2026-04-21 14:11:53 | INFO     | trading_bot | Trading bot started
+2026-04-21 14:11:53 | DEBUG    | trading_bot.validators | Symbol validated: BTCUSDT
+2026-04-21 14:11:53 | DEBUG    | trading_bot.validators | Side validated: BUY
+2026-04-21 14:11:53 | DEBUG    | trading_bot.validators | Order type validated: MARKET
+2026-04-21 14:11:53 | DEBUG    | trading_bot.validators | Quantity validated: 0.001
+2026-04-21 14:11:53 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=BUY type=MARKET qty=0.001
+2026-04-21 14:11:53 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2026-04-21 14:11:53 | INFO     | trading_bot.orders | Market order request | BUY 0.001 BTCUSDT
+2026-04-21 14:11:53 | INFO     | trading_bot.client | Placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-21 14:11:53 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1776760913309, 'signature': '***'}
+2026-04-21 14:11:53 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): testnet.binancefuture.com:443
+2026-04-21 14:11:54 | DEBUG    | urllib3.connectionpool | https://testnet.binancefuture.com:443 "POST /fapi/v1/order HTTP/1.1" 401 69
+2026-04-21 14:11:54 | DEBUG    | trading_bot.client | Response [401]: {'code': -2015, 'msg': 'Invalid API-key, IP, or permissions for action'}
+2026-04-21 14:11:54 | ERROR    | trading_bot.client | API error: code=-2015 msg=Invalid API-key, IP, or permissions for action
+2026-04-21 14:11:54 | ERROR    | trading_bot | BinanceAPIError: Binance API Error [-2015]: Invalid API-key, IP, or permissions for action

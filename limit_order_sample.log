@@ -1,0 +1,8 @@
+2025-07-10 14:05:33 | INFO     | trading_bot | Trading bot started
+2025-07-10 14:05:33 | INFO     | trading_bot.client | BinanceClient initialized (Testnet)
+2025-07-10 14:05:33 | INFO     | trading_bot.validators | Validation passed | symbol=BTCUSDT side=SELL type=LIMIT qty=0.01 price=60000.0
+2025-07-10 14:05:33 | INFO     | trading_bot.orders | Limit order request | SELL 0.01 BTCUSDT @ 60000.0
+2025-07-10 14:05:33 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 60000.0, 'timeInForce': 'GTC', 'timestamp': 1752149133000, 'signature': '***'}
+2025-07-10 14:05:34 | DEBUG    | trading_bot.client | Response [200]: {'orderId': 3928502, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'web_def456', 'price': '60000.00000000', 'avgPrice': '0.00000', 'origQty': '0.01', 'executedQty': '0.00', 'cumQty': '0.00', 'cumQuote': '0.00', 'timeInForce': 'GTC', 'type': 'LIMIT', 'side': 'SELL'}
+2025-07-10 14:05:34 | INFO     | trading_bot.orders | Limit order response | orderId=3928502 status=NEW
+2025-07-10 14:05:34 | INFO     | trading_bot | Order placed successfully.
